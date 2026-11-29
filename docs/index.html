@@ -92,8 +92,8 @@
     <div class="container is-max-desktop">
       <div class="hero-body">
         <figure class="paper-fig fig-teaser">
-          <img src="static/images/fig1_overview.png" alt="Overview of IAAN. 1) Selection: the audio encoder runs on real audio and on noise; per-neuron mean activations are subtracted to get the acoustic score, and the top-K neurons form the amplification set S. 2) Amplification: on the real-audio pass, neurons in S are multiplied by g before the encoder output goes to the LLM with the question." width="1800" height="1274">
-          <figcaption>Figure 1: Overview of IAAN.</figcaption>
+          <img src="static/images/fig1_overview.png" alt="Overview of IAAN. 1) Selection: the audio encoder runs on real audio and on a noise reference; per-neuron mean activations are subtracted to get the acoustic score, and the top-K neurons form the amplification set S. 2) Amplification: on the real-audio pass, neurons in S are multiplied by g during the encoder pass, and the encoder output goes to the LLM with the question." width="2400" height="1200">
+          <figcaption>Figure 1: Overview of IAAN. (1) Selection: each encoder FFN neuron is scored by how much more it fires on the real audio than on a noise reference. (2) Amplification: the top-K neurons are scaled by g during the encoder pass on the real audio.</figcaption>
         </figure>
       </div>
     </div>
@@ -125,6 +125,10 @@
       <h2 class="title is-3 has-text-centered">Method</h2>
       <h3 class="sub-head">Motivation</h3>
       <p>LALMs pair a pretrained language-model backbone with an audio encoder. They handle <em>what</em> is said far better than <em>how</em> it is said, such as a speaker's emotion, age or pitch. Most inference-time fixes intervene after the audio encoder, by contrasting output logits or steering the backbone's hidden states, attention or neurons. Their effect is bounded by how much acoustic evidence survives into the backbone. The audio encoder is where that evidence is first extracted from the waveform, yet it has received little attention as a site of intervention, especially at the level of individual neurons. IAAN (<strong>I</strong>dentifying and <strong>A</strong>mplifying <strong>A</strong>coustic <strong>N</strong>eurons) intervenes there.</p>
+      <figure class="paper-fig">
+        <img src="static/images/fig_intervention_locus.png" width="2100" height="700" alt="Where interventions act: prior work contrasts output logits (e.g. audio-aware decoding) or steers the LLM backbone's hidden states, attention or neurons; IAAN acts on individual FFN neurons inside the audio encoder, where acoustic information is first extracted." loading="lazy">
+        <figcaption>Where to intervene. Prior methods act on the output logits or inside the LLM; IAAN acts on single neurons inside the audio encoder.</figcaption>
+      </figure>
 
       <h3 class="sub-head">Preliminary: Feed-Forward Neurons</h3>
       <p>Each transformer block applies multi-head attention followed by a two-layer feed-forward network, FFN(<i>h</i>) = W<sub>2</sub> ϕ(W<sub>1</sub><i>h</i>). Following prior neuron-level work, each coordinate of the hidden activation, <i>a<sub>i</sub></i> = ϕ(W<sub>1</sub><i>h</i>)<sub><i>i</i></sub>, is treated as one neuron. Applied to every layer of the audio encoder, this gives the full set of candidate neurons; <i>a<sub>i</sub></i>(<i>t</i>) denotes neuron <i>i</i>'s activation at frame <i>t</i>.</p>
@@ -142,7 +146,7 @@
       <ul>
         <li><strong>Training-free and label-free.</strong> No fine-tuning, attribute labels, calibration set or fixed steering direction is required; the neuron set is chosen on the fly for each clip.</li>
         <li><strong>Lightweight.</strong> IAAN only adds encoder forward passes, on an encoder an order of magnitude smaller than the language model, and needs no extra language-model decoding pass.</li>
-        <li><strong>Two hyperparameters.</strong> The neuron budget K and gain g are tuned once per model on a held-out development set, never on the test benchmark.</li>
+        <li><strong>Two hyperparameters.</strong> The neuron budget K and gain g are tuned once per model on a held-out development set, never on the test benchmark (selected: K = 50&ndash;200, g = 12&ndash;16).</li>
       </ul>
     </div>
   </section>
@@ -184,6 +188,10 @@
             </tbody>
           </table>
         </div>
+      <figure class="paper-fig">
+        <img src="static/images/fig_methods_compare.png" width="1600" height="933" alt="Average VoxParadox accuracy of Baseline, AAD, LLM-amplify, HS-steer and IAAN on AF3, Qwen2.5, Kimi and AF3-PD; IAAN is highest on every model." loading="lazy">
+        <figcaption>Average accuracy by method (numbers from Table 1). Bar color shows where each method intervenes: logits (AAD), LLM neurons (LLM-amplify), dense encoder steering (HS-steer), encoder neurons (IAAN).</figcaption>
+      </figure>
 
       <h3 class="sub-head gap">Hyperparameter Sensitivity</h3>
       <p>Sensitivity is model-dependent, but most (K, g) configurations beat the unamplified baseline. The choice affects how much IAAN helps rather than whether it helps, and configurations chosen on the development set transfer well to VoxParadox.</p>
@@ -211,7 +219,7 @@
         <div class="column">
           <figure class="paper-figure">
             <img src="static/images/fig2b_layer_localization.png" alt="Bar chart of the share of selected neurons per encoder layer. AF3 and Qwen2.5 are concentrated in the last layer; Kimi-Audio is spread across layers." width="1600" height="542" loading="lazy">
-            <figcaption>(b) Selected neurons per encoder layer.</figcaption>
+            <figcaption>(b) Selected neurons per encoder layer (darker to lighter red: AF3, Qwen2.5, Kimi).</figcaption>
           </figure>
         </div>
       </div>
@@ -219,7 +227,7 @@
 
       <h3 class="sub-head gap">Selection of the Acoustic Neurons Drives the Gain</h3>
       <ol class="findings">
-        <li>Random neurons with the same budget barely help, so the gain comes from the acoustic score itself.</li>
+        <li>Random neurons with the same budget give at most a small gain, far short of IAAN, so the gain comes from the acoustic score itself.</li>
         <li>Amplifying the whole layer where IAAN's picks concentrate (Layer-amplify) stays at baseline.</li>
         <li>Restricting selection to that layer recovers most or all of the gain on Audio-Flamingo-3 and Qwen2.5-Omni but not on Kimi-Audio, whose acoustic neurons are spread across layers. Searching the full encoder is therefore necessary.</li>
       </ol>

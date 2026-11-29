@@ -47,7 +47,7 @@
 .paper-fig { margin: 1.5rem auto 2.5rem; text-align: center; }
 .paper-fig img { display: block; max-width: 100%; height: auto; margin: 0 auto; border: 1px solid var(--border-color); border-radius: 8px; background: #fff; }
 .paper-fig figcaption, .fig-caption { font-size: .92rem; color: var(--text-secondary); text-align: center; line-height: 1.55; margin: .8rem auto 0; max-width: 92%; }
-.fig-teaser { max-width: 680px; margin-top: 0; margin-bottom: 0; }
+.fig-teaser { max-width: 960px; margin-top: 0; margin-bottom: 0; }
 .fig-teaser img { padding: .5rem; }
 .fig-teaser img { width: 100%; }
 .paper-fig figcaption { max-width: 760px; }
