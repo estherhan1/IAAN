@@ -12,12 +12,6 @@ Yu-Han Huang · Chih-Kai Yang · Ke-Han Lu · An-Yu Cheng · Hung-yi Lee
 
 </div>
 
-## Overview
-
-IAAN improves acoustic understanding in large audio-language models without training or labeled calibration data. For each clip, it contrasts real-audio and Gaussian-reference activations in the **audio encoder**, ranks feed-forward neurons by their signed activation difference, and amplifies only the top-`K` neurons during inference.
-
-This repository's **main reproduction entry point focuses only on Table I (baseline vs. IAAN)**. It supports Audio-Flamingo-3, Qwen2.5-Omni, and Kimi-Audio, selecting any combination of the ten VoxParadox tasks.
-
 ## Quick start
 
 Install the model-specific dependencies described in [Reproduction setup](paper_reproduction/README.md) and use a CUDA GPU. The launcher can fetch the VoxParadox dataset and its official evaluator from Hugging Face.
