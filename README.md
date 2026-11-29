@@ -12,10 +12,6 @@ Yu-Han Huang · Chih-Kai Yang · Ke-Han Lu · An-Yu Cheng · Hung-yi Lee
 
 </div>
 
-## Project page
-
-The [IAAN academic project page](docs/index.html) is included in this repository under `docs/`. To publish it as a live website, enable **GitHub Pages** in **Settings → Pages → Build and deployment → Source: GitHub Actions**. The deployment workflow is at [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The intended URL is [https://estherhan1.github.io/IAAN/](https://estherhan1.github.io/IAAN/). **Check the Pages workflow and Settings before treating this link as live.** Because this repository is private, GitHub Pages may require an eligible GitHub plan; do not change repository visibility without reviewing what will become public.
-
 ## Overview
 
 IAAN improves acoustic understanding in large audio-language models without training or labeled calibration data. For each clip, it contrasts real-audio and Gaussian-reference activations in the **audio encoder**, ranks feed-forward neurons by their signed activation difference, and amplifies only the top-`K` neurons during inference.
