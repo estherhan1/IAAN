@@ -6,7 +6,7 @@
 
 **IEEE Spoken Language Technology Workshop (SLT), 2026**
 
-Yu-Han Huang · Chih-Kai Yang · Ke-Han Lu · An-Yu Cheng · Hung-yi Lee
+Yu-Han Huang, Chih-Kai Yang, Ke-Han Lu, An-Yu Cheng, Hung-yi Lee
 
 [**Paper**](https://arxiv.org/abs/2607.11801) · [**Project Page**](https://estherhan1.github.io/IAAN/) · [**Page Source**](docs/index.html) · [**VoxParadox**](https://huggingface.co/datasets/IHP-Lab/VoxParadox)
 
