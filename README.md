@@ -35,33 +35,6 @@ Paper-selected defaults (Table II):
 | Qwen2.5-Omni | 50 | 12 |
 | Kimi-Audio | 200 | 12 |
 
-**Published VoxParadox full-test main-table results** (accuracy %, baseline → IAAN):
-
-| Model | Baseline | IAAN | Difference |
-|---|---:|---:|---:|
-| Audio-Flamingo-3 | 13.1 | 38.8 | +25.7 |
-| Qwen2.5-Omni | 7.6 | 29.0 | +21.4 |
-| Kimi-Audio | 21.2 | 30.9 | +9.7 |
-
-These published values are for reference; they are not injected into re-run outputs. **Model integrations have not yet been GPU-tested against the published table.** Different model/library versions, prompts or preprocessing may change results.
-
-## Repository layout
-
-```text
-reproduce_main_table.sh            # User-facing one-command entry point
-paper_reproduction/
-  infer_main_table.py              # 3 model adapters + baseline/IAAN inference
-  iaan_core.py                     # FFN neuron selection and amplification
-  run_main_table.py                # Model/task CLI, dataset, official evaluation
-  main_table.py                    # Results table generator
-  tests/                           # Unit tests
-docs/
-  index.html                       # Academic project page
-  static/css/                     # Academic Project Page Template + IAAN styling
-```
-
-This release retains only the IAAN Main Table reproduction code and the project website. Previous Steer-CD and ablation experiment archives have been removed from the current branch; their history remains accessible through earlier Git commits.
-
 ## Installation, data and outputs
 
 Full instructions and model-specific setup: **[paper_reproduction/README.md](paper_reproduction/README.md)**.
@@ -80,7 +53,3 @@ then aggregates selected tasks into `outputs/main_table/Main_Table.md`.
   year={2026}
 }
 ```
-
-## Acknowledgments
-
-The project page adapts the [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template) (CC BY-SA 4.0). The code README structure follows the simple installation / quick start / outputs pattern of [LLaVAShield](https://github.com/leost123456/LLaVAShield). VoxParadox data and official evaluation are maintained by [IHP-Lab](https://huggingface.co/datasets/IHP-Lab/VoxParadox), under its own license.
