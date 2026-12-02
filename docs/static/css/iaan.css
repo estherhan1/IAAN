@@ -106,3 +106,17 @@ main .content > ol.findings > li { font-size: 1.125rem; line-height: 1.75; }
   .page-toc a:hover { color: var(--text-primary); }
   .page-toc a.active { color: #db2777; border-left-color: #db2777; }
 }
+
+/* Venue and affiliation logos under the author block */
+.logo-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 2.25rem; margin: 1.5rem auto .5rem; }
+.logo-row img { width: auto !important; max-width: none; display: block; }
+.logo-row .logo-slt { height: 52px !important; }
+.logo-row .logo-ntu { height: 40px !important; }
+.logo-row .logo-aicore { height: 40px !important; }
+.logo-row .logo-asus { height: 24px !important; }
+@media (max-width: 768px) {
+  .logo-row { gap: .8rem 1.4rem; }
+  .logo-row .logo-slt { height: 40px !important; }
+  .logo-row .logo-ntu, .logo-row .logo-aicore { height: 30px !important; }
+  .logo-row .logo-asus { height: 18px !important; }
+}
