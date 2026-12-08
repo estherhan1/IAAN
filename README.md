@@ -8,9 +8,15 @@
 
 Yu-Han Huang, Chih-Kai Yang, Ke-Han Lu, An-Yu Cheng, Hung-yi Lee
 
-[**Paper**](https://arxiv.org/abs/2607.11801) · [**Project Page**](https://estherhan1.github.io/IAAN/) · [**Page Source**](docs/index.html) · [**VoxParadox**](https://huggingface.co/datasets/IHP-Lab/VoxParadox)
+[![arXiv](https://img.shields.io/badge/arXiv-2607.11801-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2607.11801)
+[![Project Page](https://img.shields.io/badge/Project-Page-db2777.svg?logo=googlechrome&logoColor=white)](https://estherhan1.github.io/IAAN/)
+[![Poster](https://img.shields.io/badge/Poster-PDF-2ea44f.svg?logo=adobeacrobatreader&logoColor=white)](docs/static/pdfs/IAAN_SLT2026_poster.pdf)
+
+<img src="docs/static/images/fig1_overview.png" alt="Overview of IAAN" width="85%">
 
 </div>
+
+**TL;DR** IAAN scores each feed-forward neuron in the audio encoder by how much more it fires on real audio than on a noise reference, then amplifies the top-K at inference. It is training-free and label-free, and raises average accuracy on VoxParadox by 25.7 points on Audio-Flamingo-3, 21.4 on Qwen2.5-Omni, and 9.7 on Kimi-Audio.
 
 ## Environment setup
 

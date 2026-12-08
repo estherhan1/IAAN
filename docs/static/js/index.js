@@ -43,6 +43,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const entries = [];
   let currentSub = null;
   main.querySelectorAll('section h2, section h3.sub-head').forEach(function (h) {
+    if (h.closest('details')) return;
     if (!h.id) h.id = slug(h.textContent);
     const li = document.createElement('li');
     const a = document.createElement('a');
